@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  consumer:
+    image: idanshaul96/myapps:rabbit-consumer
+    ports:
+      - "5001:5001"
+    environment:
+      - RABBITMQ_HOST=rabbitmq
+    networks:
+      - rabbitmq_network
+
+networks:
+  rabbitmq_network:
+    external: true
